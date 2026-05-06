@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROHAMA - Online Shopping</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">ROHAMA</div>
+        <ul class="nav-links">
+            <li><a onclick="showView('home'); toggleMobileMenu();">Home</a></li>
+            <li><a onclick="scrollToProducts(); toggleMobileMenu();">Products</a></li>
+            <li><a onclick="toggleCartDrawer(); toggleMobileMenu();">Cart</a></li>
+            <li><a onclick="toggleAboutModal(); toggleMobileMenu();">About</a></li>
+            <li><a id="nav-login-link" onclick="handleAuthClick(); toggleMobileMenu();">Login</a></li>
+            <li id="nav-logout-link" style="display: none;"><a onclick="logout(); toggleMobileMenu();">Logout</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div id="dark-mode-toggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></div>
+            <div class="cart-icon" onclick="toggleCartDrawer()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+            <div class="hamburger" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div id="home-view">
+        <header class="hero" id="home">
+            <div class="hero-content">
+                <h1>Future of Electronics</h1>
+                <p>Upgrade your lifestyle with our latest gadgets.</p>
+                <button class="btn-primary" onclick="scrollToProducts()">Shop Now</button>
+            </div>
+        </header>
+
+        <section class="category-banner">
+            <div class="banner-container">
+                <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1200&q=80" alt="Latest Tech Setup" class="featured-img">
+                <div class="banner-text">
+                    <h2>New Arrivals</h2>
+                    <p>Discover the latest in high-performance computing.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="products" id="products">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" alt="Headphones">
+                        <div class="image-overlay">
+                            <button class="icon-btn"><i class="fas fa-heart"></i></button>
+                            <button class="icon-btn"><i class="fas fa-share-nodes"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Wireless Headphones</h3>
+                        <p class="price">$199.00</p>
+                        <div class="actions">
+                            <button class="btn-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                            <button class="btn-buy">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80" alt="Smartwatch">
+                        <div class="image-overlay">
+                            <button class="icon-btn"><i class="fas fa-heart"></i></button>
+                            <button class="icon-btn"><i class="fas fa-share-nodes"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Smart Watch Series 7</h3>
+                        <p class="price">$299.00</p>
+                        <div class="actions">
+                            <button class="btn-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                            <button class="btn-buy">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=500&q=80" alt="Laptop">
+                        <div class="image-overlay">
+                            <button class="icon-btn"><i class="fas fa-heart"></i></button>
+                            <button class="icon-btn"><i class="fas fa-share-nodes"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Pro Gaming Laptop</h3>
+                        <p class="price">$1,299.00</p>
+                        <div class="actions">
+                            <button class="btn-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                            <button class="btn-buy">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <div id="login-view" class="auth-view" style="display: none;">
+        <div class="auth-container">
+            <h2>Login to ROHAMA</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p>Don't have an account? <a onclick="showView('register')">Register here</a></p>
+            <p><a onclick="showView('home')">Back to Home</a></p>
+        </div>
+    </div>
+
+    <div id="register-view" class="auth-view" style="display: none;">
+        <div class="auth-container">
+            <h2>Register for ROHAMA</h2>
+            <form id="register-form">
+                <div class="input-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="input-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="input-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <button type="submit" class="btn-primary">Register</button>
+            </form>
+            <p>Already have an account? <a onclick="showView('login')">Login here</a></p>
+            <p><a onclick="showView('home')">Back to Home</a></p>
+        </div>
+    </div>
+
+    <div id="dashboard-view" class="dashboard-wrapper" style="display: none;">
+        <div class="dashboard-container">
+            <aside class="dash-sidebar">
+                <div class="profile-thumb">
+                    <i class="fas fa-user-circle"></i>
+                    <h3 id="user-name">User</h3>
+                    <p id="user-email">user@example.com</p>
+                </div>
+                <ul class="dash-nav">
+                    <li class="active" onclick="showDashboardSection('overview', this)">
+                        <a><i class="fas fa-home"></i> Overview</a>
+                    </li>
+                    <li onclick="showDashboardSection('orders', this)">
+                        <a><i class="fas fa-shopping-bag"></i> My Orders</a>
+                    </li>
+                    <li onclick="showDashboardSection('settings', this)">
+                        <a><i class="fas fa-user-cog"></i> Settings</a>
+                    </li>
+                    <li onclick="logout()">
+                        <a><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </li>
+                </ul>
+            </aside>
+
+            <main class="dash-main">
+                <div id="dash-overview" class="dash-section">
+                    <h2>Account Overview</h2>
+                    <p>Welcome back! Here is a summary of your activity.</p>
+                    
+                    <div class="dash-cards">
+                        <div class="dash-card">
+                            <i class="fas fa-shopping-cart"></i>
+                            <div>
+                                <h4>Active Orders</h4>
+                                <p id="active-orders-count">0</p>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <i class="fas fa-heart"></i>
+                            <div>
+                                <h4>Saved Items</h4>
+                                <p>2 Items</p>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <i class="fas fa-wallet"></i>
+                            <div>
+                                <h4>Balance</h4>
+                                <p>$0.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <br>
+                    <h3>Recent Transactions</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Product</th>
+                                    <th>Status</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dash-recent-transactions">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; opacity: 0.6; padding: 2rem;">No recent transactions found.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="dash-orders" class="dash-section" style="display: none;">
+                    <h2>My Orders</h2>
+                    <br>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Product</th>
+                                    <th>Status</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dash-all-orders">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; opacity: 0.6; padding: 2rem;">You haven't placed any orders yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="dash-settings" class="dash-section" style="display: none;">
+                    <h2>Profile Settings</h2>
+                    <br>
+                    <form id="profile-form">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="dash-form-name" class="form-control" value="User" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <input type="email" id="dash-form-email" class="form-control" value="user@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>New Password (Leave blank to keep current)</label>
+                            <input type="password" id="dash-form-password" class="form-control">
+                        </div>
+                        <button type="submit" class="btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="cart-drawer" class="cart-drawer">
+        <button class="close-drawer" onclick="toggleCartDrawer()">&times;</button>
+        <h2>Your Cart</h2>
+        <div id="cart-drawer-items" class="cart-items-container">
+            <p class="empty-cart-text">Your cart is empty.</p>
+        </div>
+        <div class="cart-summary">
+            <p>Total: $<span id="cart-total-amount">0.00</span></p>
+            <button class="btn-primary" onclick="proceedToCheckout()">Checkout</button>
+        </div>
+    </div>
+
+    <div id="about-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <button class="close-modal" onclick="toggleAboutModal()">&times;</button>
+            <h2>Our History & Story</h2>
+            <br>
+            <p>Founded in 2024, <strong>ROHAMA</strong> started as a small electronics startup with a mission to make premium tech accessible to everyone. Over the past few years, we have grown into a leading online retailer, serving thousands of customers with high-quality gadgets, global shipping, and reliable service. We continue to innovate and push the boundaries of future technology solutions.</p>
+        </div>
+    </div>
+
+    <div id="track-order-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <button class="close-modal" onclick="toggleModal('track-order-modal')">&times;</button>
+            <h2>Track Your Order</h2>
+            <br>
+            <form id="track-form" onsubmit="event.preventDefault(); trackOrder();">
+                <div class="input-group">
+                    <label for="track-order-id">Enter Order ID</label>
+                    <input type="text" id="track-order-id" placeholder="e.g. ORD-1234" required style="text-align: center;">
+                </div>
+                <button type="submit" class="btn-primary">Track</button>
+            </form>
+            <div id="track-result" style="margin-top: 1.5rem; display: none;"></div>
+        </div>
+    </div>
+
+    <div id="privacy-policy-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content modal-scrollable">
+            <button class="close-modal" onclick="toggleModal('privacy-policy-modal')">&times;</button>
+            <h2>Privacy Policy</h2>
+            <br>
+            <p>Welcome to ROHAMA. Your privacy is critically important to us. This Privacy Policy outlines how we collect, use, and protect your information when you use our website or services.</p>
+            <br>
+            <p><strong>1. Information We Collect:</strong> We collect personal details such as your name, email address, shipping address, and order details when you create an account or make a purchase.</p>
+            <br>
+            <p><strong>2. How We Use Information:</strong> Your information is used to process your orders, provide customer support, and send periodic updates about our products and services.</p>
+            <br>
+            <p><strong>3. Data Security:</strong> We implement a variety of security measures to maintain the safety of your personal information. We do not sell or share your data with third parties without your consent, except to comply with the law or facilitate delivery.</p>
+        </div>
+    </div>
+
+    <div id="terms-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content modal-scrollable">
+            <button class="close-modal" onclick="toggleModal('terms-modal')">&times;</button>
+            <h2>Terms & Conditions</h2>
+            <br>
+            <p>Welcome to ROHAMA. By using our website and purchasing our products, you agree to comply with and be bound by the following terms and conditions.</p>
+            <br>
+            <p><strong>1. General Conditions:</strong> We reserve the right to refuse service to anyone for any reason at any time. Prices for our products are subject to change without notice.</p>
+            <br>
+            <p><strong>2. Products & Services:</strong> Certain products or services may be available exclusively online through the website. These products or services may have limited quantities and are subject to return or exchange only according to our Return Policy.</p>
+            <br>
+            <p><strong>3. Liability Limitations:</strong> In no case shall ROHAMA, our directors, officers, or employees be liable for any injury, loss, claim, or any direct or indirect damages arising from your use of our service or products.</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>ROHAMA</h3>
+                <p>We provide the highest quality electronics with global shipping and a 2-year warranty on all premium gadgets.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a onclick="toggleModal('track-order-modal')">Track Order</a></li>
+                    <li><a onclick="toggleModal('privacy-policy-modal')">Privacy Policy</a></li>
+                    <li><a onclick="toggleModal('terms-modal')">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Connect With Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i>genenedev@gmail.com</p>
+                    <p><i class="fas fa-phone-alt"></i> +251930407122</p>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2026 ROHAMA. Designed for Excellence.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
